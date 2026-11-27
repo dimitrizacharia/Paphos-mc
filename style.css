@@ -450,3 +450,21 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(3px); 
 .wa-float:hover, .wa-float:focus-visible { color: #fff; transform: scale(1.08); box-shadow: 0 14px 34px rgba(37, 211, 102, 0.35); }
 @media (max-width: 760px) { .wa-float { width: 54px; height: 54px; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); } }
 @media print { .wa-float { display: none; } }
+
+/* ---------------- Race banner ---------------- */
+.race-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1rem;
+  padding: 0.7rem 1rem; background: linear-gradient(90deg, #ff6a1a, #ff8c42); color: #111;
+  font-weight: 600; text-align: center; line-height: 1.2;
+}
+.race-banner:hover { color: #111; background: linear-gradient(90deg, #ff7a2e, #ffa05c); }
+.rb-tag { font: 700 0.75rem var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; background: #111; color: var(--accent); padding: 0.25rem 0.55rem; border-radius: 4px; }
+.rb-title { font: 800 1.35rem var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.rb-meta { font-size: 0.95rem; }
+.rb-cta { background: #111; color: #fff; padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.95rem; white-space: nowrap; transition: transform 0.2s ease; }
+.race-banner:hover .rb-cta { transform: translateX(3px); }
+@media (max-width: 760px) {
+  .race-banner { gap: 0.35rem 0.6rem; padding: 0.65rem 0.75rem; }
+  .rb-title { font-size: 1.15rem; }
+  .rb-meta { flex-basis: 100%; font-size: 0.85rem; }
+}

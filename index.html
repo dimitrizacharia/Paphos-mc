@@ -25,11 +25,20 @@
   <link rel="preload" as="image" href="assets/hero-sm.webp" media="(max-width: 900px)" />
   <link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 901px)" />
 
-  <link rel="stylesheet" href="style.css?v=5" />
-  <script src="i18n.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script src="i18n.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ RACE BANNER (hides itself after race day) ============ -->
+  <a class="race-banner" id="race-banner" href="https://orh31.com/hard-as-rocks/" target="_blank" rel="noopener" data-until="2026-12-07">
+    <span class="rb-tag">Next race</span>
+    <span class="rb-title">Hard As Rocks</span>
+    <span class="rb-meta"><span>Sun 6 Dec</span> · <span>Marathounta, Paphos</span> · <span>Round 1, Cyprus Ultimate Hard Enduro</span></span>
+    <span class="rb-cta">Register now →</span>
+  </a>
+  <script>(function(){var b=document.getElementById("race-banner");if(b&&new Date()>=new Date(b.dataset.until+"T00:00:00+02:00"))b.remove();})();</script>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
