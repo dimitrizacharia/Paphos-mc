@@ -100,6 +100,7 @@
     "Membership registration": "Αίτηση εγγραφής μέλους",
     "Full name *": "Ονοματεπώνυμο *",
     "Phone / WhatsApp": "Τηλέφωνο / WhatsApp",
+    "Chat with us on WhatsApp": "Μίλησε μαζί μας στο WhatsApp",
     "Riding level": "Επίπεδο οδήγησης",
     "Beginner": "Αρχάριο",
     "Intermediate": "Μέσο",
