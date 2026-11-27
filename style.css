@@ -451,20 +451,38 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(3px); 
 @media (max-width: 760px) { .wa-float { width: 54px; height: 54px; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); } }
 @media print { .wa-float { display: none; } }
 
-/* ---------------- Race banner ---------------- */
-.race-banner {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1rem;
-  padding: 0.7rem 1rem; background: linear-gradient(90deg, #ff6a1a, #ff8c42); color: #111;
-  font-weight: 600; text-align: center; line-height: 1.2;
+/* ---------------- Race spotlight ---------------- */
+.race-spot-wrap { padding: 2rem 0 0; }
+.race-spot {
+  position: relative; overflow: hidden; border: 1px solid rgba(255, 106, 26, 0.35); border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px),
+    linear-gradient(110deg, #16171c 0%, #1d1a19 55%, #3a2214 100%);
+  box-shadow: var(--shadow);
 }
-.race-banner:hover { color: #111; background: linear-gradient(90deg, #ff7a2e, #ffa05c); }
-.rb-tag { font: 700 0.75rem var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; background: #111; color: var(--accent); padding: 0.25rem 0.55rem; border-radius: 4px; }
-.rb-title { font: 800 1.35rem var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; }
-.rb-meta { font-size: 0.95rem; }
-.rb-cta { background: #111; color: #fff; padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.95rem; white-space: nowrap; transition: transform 0.2s ease; }
-.race-banner:hover .rb-cta { transform: translateX(3px); }
+.rs-main { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem 1.75rem; padding: 1.75rem 1.75rem 1.5rem; }
+.rs-date {
+  width: 78px; padding: 0.7rem 0 0.55rem; border-radius: var(--radius-sm); background: var(--accent); color: #111;
+  display: flex; flex-direction: column; align-items: center; line-height: 1; font-family: var(--font-display);
+}
+.rs-date span { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.rs-date span:last-child { font-size: 0.65rem; letter-spacing: 0.12em; }
+.rs-date strong { font-size: 2.4rem; font-weight: 800; margin: 0.15rem 0 0.25rem; }
+.rs-eyebrow { margin: 0 0 0.35rem; color: var(--accent); font: 700 0.72rem var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+.rs-title { margin: 0 0 0.6rem; font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; text-transform: uppercase; }
+.rs-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; color: #c9ccd4; font-size: 0.9rem; }
+.rs-facts li { position: relative; padding-left: 0.85rem; }
+.rs-facts li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.rs-cta { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; text-align: center; }
+.rs-cta .btn { white-space: nowrap; }
+.rs-cta small { color: var(--muted); font-size: 0.78rem; }
+.rs-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.8rem 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.07); color: var(--muted); font-size: 0.78rem; }
+.rs-foot strong { color: var(--text); font-weight: 600; }
 @media (max-width: 760px) {
-  .race-banner { gap: 0.35rem 0.6rem; padding: 0.65rem 0.75rem; }
-  .rb-title { font-size: 1.15rem; }
-  .rb-meta { flex-basis: 100%; font-size: 0.85rem; }
+  .rs-main { grid-template-columns: auto 1fr; padding: 1.25rem; gap: 1rem 1.1rem; }
+  .rs-date { width: 64px; }
+  .rs-date strong { font-size: 2rem; }
+  .rs-cta { grid-column: 1 / -1; }
+  .rs-cta .btn { width: 100%; }
+  .rs-foot { padding: 0.8rem 1.25rem; }
 }
